@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COIL-20 · Projection des vues</title>
+  <style>
+    body { margin: 0; padding: 10px; background: white; color: #222; }
+    #container svg { display: block; width: 100%; max-height: calc(100vh - 55px); }
+    .view { cursor: pointer; }
+    .view:focus-visible { outline: none; stroke: #111; stroke-width: 2.5px; }
+    .annotation { pointer-events: none; }
+    #preview {
+      position: fixed; z-index: 1; pointer-events: none; margin: 0; padding: 6px;
+      background: white; border: 1px solid #aaa; border-radius: 4px;
+      box-shadow: 0 2px 8px #0002; text-align: center; font: 13px/1.5 Arial, sans-serif;
+    }
+    #preview img { display: block; width: 104px; height: 104px; object-fit: contain; }
+    nav { margin: 4px 1% 0; text-align: right; font: 13px Arial, sans-serif; }
+    nav a { color: #455569; }
+    #status { font: 14px Arial, sans-serif; }
+    #status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <main id="container"></main>
+  <p id="status" role="status">Chargement des données…</p>
+  <figure id="preview" hidden>
+    <img alt=""><figcaption></figcaption>
+  </figure>
+  <nav><a id="other-chart" href="?graphe=marathon">Voir le marathon de Boston</a></nav>
+  <script src="./lib/d3.v7.min.js"></script>
+  <script src="./lib/science.v1.js"></script>
+  <script src="./index2.js"></script>
+</body>
+</html>
